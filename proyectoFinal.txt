@@ -1,0 +1,233 @@
+NexaCare Solutions – Testing y Plan de Lanzamiento (Versión 3.0)
+1. Estrategia de Pruebas
+
+Enfoque general:
+Mi plan es probar la plataforma de manera completa antes del lanzamiento para asegurar que todo funcione, que sea fácil de usar y que cumpla con la normativa. Me voy a enfocar primero en lo más crítico para los pacientes y clínicas.
+
+Tipos de pruebas:
+
+Unitarias: Revisar cada componente por separado.
+
+Funcionales: Probar SMS, disponibilidad de doctores en tiempo real, integración con calendarios y la nueva interfaz.
+
+Integración: Verificar que los servicios externos (SMS, calendarios) se conecten correctamente.
+
+Regresión: Confirmar que nada que ya funcionaba se rompa.
+
+Rendimiento: Medir tiempos de respuesta bajo carga alta.
+
+Aceptación de Usuario (UAT): Probar con las 20 clínicas del piloto y recoger feedback real.
+
+Prioridades:
+
+SMS recordatorios
+
+Disponibilidad de doctores
+
+Integración de calendario
+
+Interfaz de usuario nueva
+
+Objetivos:
+
+Que el sistema sea estable y seguro.
+
+Que los procesos críticos de citas funcionen sin problemas.
+
+Detectar riesgos antes del lanzamiento completo.
+
+Herramientas:
+
+Selenium (UI)
+
+Postman (APIs)
+
+JMeter (rendimiento)
+
+Jira/TestRail (gestión de pruebas)
+
+2. Matriz de Trazabilidad
+Req ID	Requisito	TC ID	Caso de Prueba	Cobertura	Prioridad
+REQ-01	Enviar SMS 24h y 1h antes de citas	TC-01	Verificar envío correcto de SMS	Cubierto	Alta
+REQ-02	Disponibilidad de doctores en tiempo real	TC-02	Confirmar actualización instantánea	Cubierto	Alta
+REQ-03	Integración de calendarios	TC-03	Comprobar sincronización con Google/Outlook	Cubierto	Media
+REQ-04	Interfaz accesible y responsive	TC-04	Revisar UI en todos dispositivos y accesibilidad	Cubierto	Alta
+3. Planes de Prueba Anotados
+
+SMS Recordatorios:
+
+Objetivo: Los pacientes reciben notificaciones a tiempo.
+
+Precondición: Número de teléfono válido, servicio SMS activo.
+
+Pasos:
+
+Crear cita para paciente.
+
+Revisar SMS 24h y 1h antes.
+
+Resultado esperado: SMS correcto con detalles de cita.
+
+Riesgos: Problemas con el servicio de terceros, números inválidos, cumplimiento opt-out.
+
+Integración de Calendario:
+
+Objetivo: Que las citas se sincronicen correctamente.
+
+Precondición: Cuenta Google/Outlook vinculada.
+
+Pasos:
+
+Agendar cita en NexaCare.
+
+Revisar evento en calendario externo.
+
+Resultado esperado: Evento creado correctamente.
+
+Riesgos: Diferencias de zona horaria, duplicados, fallas de API.
+
+Disponibilidad de Doctores:
+
+Objetivo: Cambios en disponibilidad se reflejan de inmediato.
+
+Precondición: Personal con permisos activos.
+
+Pasos:
+
+Actualizar disponibilidad.
+
+Revisar calendario de pacientes.
+
+Resultado esperado: Actualización instantánea y correcta.
+
+Riesgos: Latencia de red, edición concurrente, caché.
+
+4. Checklist de Despliegue
+
+Antes del despliegue:
+
+Avisar a todas las clínicas sobre la ventana de mantenimiento.
+
+Hacer backup de la plataforma y la base de datos.
+
+Preparar las 20 clínicas piloto.
+
+Tareas y responsables:
+
+DevOps: Desplegar versión 3.0 en clínicas piloto.
+
+QA: Probar que todo funcione correctamente.
+
+Product Management: Verificar toggles de funcionalidades.
+
+Soporte: Revisar feedback inicial y registrar problemas.
+
+Criterios Go/No-Go:
+
+Pruebas críticas aprobadas.
+
+Backups completos.
+
+Dashboards de monitoreo listos.
+
+Después del despliegue:
+
+Activar rollout completo según retroalimentación piloto.
+
+Verificar funcionamiento de SMS, calendario y la plataforma.
+
+5. Estrategia de Rollback
+
+Cuándo aplicar:
+
+Fallas críticas, errores de sistema, datos corruptos.
+
+Pasos:
+
+Detener despliegue.
+
+Restaurar versión anterior desde backup.
+
+Validar que todo funcione.
+
+Informar a los stakeholders.
+
+Responsables:
+
+DevOps: Ejecutar rollback
+
+QA: Validar entorno
+
+Product Management: Comunicar a clientes
+
+Tiempo estimado: Completar rollback en máximo 2 horas.
+
+6. Plan de Migración de Datos
+
+Sistemas:
+
+Origen: Base de datos legacy
+
+Destino: Plataforma v3.0 en la nube
+
+Reglas de mapeo:
+
+Migrar todos los campos de pacientes y citas, asegurando formato correcto.
+
+Conteo de registros:
+
+~1.2 millones de pacientes
+
+Todas las citas y horarios de clínicas
+
+Validación:
+
+Pre-migración: backup y checksum
+
+Post-migración: comparación de registros y revisión de datos clave
+
+Errores:
+
+Registrar duplicados o problemas
+
+Resolver y reintentar
+
+Escalar inconsistencias al equipo de datos
+
+7. Monitoreo Post-despliegue
+
+Métricas:
+
+Uptime y tiempos de respuesta
+
+Errores API (citas, SMS, calendario)
+
+Logins de usuarios
+
+Tasa de entrega de SMS
+
+Feedback de clínicas piloto
+
+Herramientas:
+
+Datadog/New Relic para métricas del sistema
+
+Dashboards internos para SMS y calendario
+
+Jira para seguimiento de problemas
+
+Frecuencia:
+
+Monitoreo automático continuo
+
+Revisión manual del feedback piloto 2 veces al día durante la primera semana
+
+Reportes semanales a Product y Soporte
+
+Plan de respuesta:
+
+Alertas por niveles
+
+Triage inmediato por DevOps y QA
+
+Comunicación y rollback si es necesario
